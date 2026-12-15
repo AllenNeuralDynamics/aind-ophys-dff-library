@@ -60,7 +60,7 @@ class TestDFFCurationMetric(unittest.TestCase):
         self.assertEqual(list(self.metric.value[0]), ["00", "01"])
 
     def test_carries_the_grouping_tags(self) -> None:
-        """The evaluation tag is what default_grouping groups on."""
+        """default_grouping groups on the type tag, then the evaluation tag."""
         self.assertEqual(self.metric.tags["evaluation"], qc.EVALUATION)
         self.assertEqual(self.metric.tags["type"], "Informational")
 
@@ -84,7 +84,7 @@ class TestQualityControlDocument(unittest.TestCase):
         """The project-standard grouping is applied."""
         metric = qc.build_dff_curation_metric("VISp_0", {"0": "a.png"})
         document = qc.build_quality_control([metric])
-        self.assertEqual(document.default_grouping, ["evaluation"])
+        self.assertEqual(document.default_grouping, ["type", "evaluation"])
         self.assertEqual(len(document.metrics), 1)
 
     def test_write_round_trips(self) -> None:
